@@ -16,9 +16,13 @@ class Base(DeclarativeBase):
 
 
 def _normalize_database_url(url: str) -> str:
-    """Normalize postgres:// URLs to postgresql:// for SQLAlchemy compatibility."""
+    """Normalize PostgreSQL URLs to explicitly use the psycopg2 driver."""
     if url.startswith("postgres://"):
-        return url.replace("postgres://", "postgresql://", 1)
+        return url.replace("postgres://", "postgresql+psycopg2://", 1)
+    if url.startswith("postgresql+psycopg://"):
+        return url.replace("postgresql+psycopg://", "postgresql+psycopg2://", 1)
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg2://", 1)
     return url
 
 
